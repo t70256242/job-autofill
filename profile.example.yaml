@@ -1,0 +1,123 @@
+# Which model to use (so you don't need --model every time). Command-line flags still win.
+settings:
+  engine: ollama          # ollama | claude | openai | none
+  model: qwen2.5:3b       # any model you've pulled; if it isn't installed, an installed one is used
+  num_ctx: 8192
+  # timeout: 300          # seconds to wait for the model to start answering
+  fast: groq              # hosted models tried first (groq, openrouter, or [groq, openrouter]); keys go in .env
+  route: fast_first       # fast_first | local_first | local_only
+
+# Copy to profile.yaml and fill in. Paths under `documents` are relative to this file.
+personal:
+  first_name: Jane
+  middle_name:
+  last_name: Doe
+  preferred_name: Jane
+  pronouns: she/her
+  email: jane.doe@example.com
+  phone: "+44 7700 900123"
+  phone_country_code: "+44"
+  address:
+    line1: 12 Example Street
+    line2:
+    city: London
+    region: Greater London
+    postcode: E1 6AN
+    country: United Kingdom
+  linkedin: https://www.linkedin.com/in/janedoe
+  github: https://github.com/janedoe
+  website: https://janedoe.dev
+
+summary: >
+  Backend engineer with 6 years' experience building Python and Go services for fintech.
+  Led migration of a payments platform to event-driven architecture; mentors junior engineers.
+
+work:
+  current_title: Senior Software Engineer
+  current_company: Acme Payments Ltd
+  years_experience: 6
+  notice_period: 4 weeks
+  earliest_start_date: 4 weeks after offer
+  salary_expectation: "£85,000"   # salary questions are NEVER guessed: if blank they're left for you
+  current_salary:            # leave blank to have it flagged for review
+  willing_to_relocate: false
+  willing_to_travel: true
+  remote_preference: Hybrid
+  office_attendance:         # optional answer to "can you work in the office N days a week?"; if blank, "Yes" is
+                             # answered automatically when the question names your city and you're not remote-only
+
+experience:
+  - title: Senior Software Engineer
+    company: Acme Payments Ltd
+    start: 2022-03
+    end: present
+    highlights:
+      - Led event-driven re-architecture of card payments (Kafka, Go), cut p99 latency 40%
+  - title: Software Engineer
+    company: Widget Bank
+    start: 2019-01
+    end: 2022-02
+
+# One entry per degree, most recent first. Dates as YYYY-MM if you know the month (forms often ask for
+# "End date month"); the CV is read too, so anything missing here is filled from it when it can be.
+education:
+  - institution: University of Manchester
+    degree: BSc Computer Science
+    field: Computer Science
+    grade: First Class Honours
+    start: 2015-09
+    end: 2018-06
+
+skills: [Python, Go, PostgreSQL, Kafka, AWS, Kubernetes, Terraform]
+languages: [English (native), Spanish (conversational)]
+
+eligibility:
+  authorized_to_work:        # true/false, or per country:
+    UK: true
+    United Kingdom: true
+    US: false
+    default: false
+  requires_sponsorship: false
+  work_status: UK citizen    # for "what best describes your legal work status?" – e.g. UK citizen, EU citizen,
+                             # settled status, Skilled Worker visa, Graduate visa, student visa
+  nationality: British
+  over_18: true
+  driving_licence: true
+  criminal_convictions: false
+  security_clearance: None
+
+eeo:                         # leave values as "Prefer not to say" to decline
+  gender: Prefer not to say
+  ethnicity: Prefer not to say
+  disability: Prefer not to say
+  veteran: Prefer not to say
+  sexual_orientation: Prefer not to say
+  transgender: Prefer not to say
+  age_range: Prefer not to say
+  communities: Prefer not to say   # "which communities do you belong to" (disability, parent, veteran...)
+
+consents:
+  accept_terms: true
+  accept_privacy: true
+  certify_information_accurate: true
+  marketing: false           # newsletters / job alerts / talent pool
+
+preferences:
+  how_did_you_hear: LinkedIn   # used when the site you came from isn't one of the options; "Other" is the last resort
+
+# Put your files in the documents/ folder next to this file. They're found by name:
+#   *CV* / *Resume*  → CV          *Cover*Letter* → cover letter     *signature*.png → signature
+#   *Transcript*     → transcript  *Portfolio*    → portfolio
+# The CV and cover letter text is also read and given to the model. Only set a path below to
+# pin a specific file (e.g. if you keep several CVs).
+documents_dir: documents
+documents:
+  # cv: documents/Jane_Doe_CV.pdf
+
+# Your own answers to questions you see often. Matched fuzzily; `keywords` forces a match.
+answers:
+  - question: Why are you looking to leave your current role?
+    answer: I'm looking for a larger-scale platform challenge and a team with a strong engineering culture.
+  - question: Have you previously worked for this company?
+    keywords: [previously, worked, for]
+    answer: "No"
